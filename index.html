@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solitario 2048</title>
+    <link rel="stylesheet" href="Styles/css/Main.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <header class="top-header">
+            <div class="left-header">
+                <div class="best-score-box">
+                    <span>RÉCORD</span>
+                    <strong id="best-score">0</strong>
+                </div>
+                <div class="buttons-row">
+                    <button id="btn-restart" class="btn-restart">Reiniciar</button>
+                    <button id="theme-toggle" class="btn-theme" aria-label="Cambiar tema"></button>
+                </div>
+            </div>
+            
+            <div class="level-container">
+                <div class="level-text">Nivel <span id="current-level">1</span></div>
+                <div class="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="current-score-box">
+            <strong id="score">0</strong>
+        </div>
+
+        <main class="board" id="board">
+            <div class="column" data-col="0"></div>
+            <div class="column" data-col="1"></div>
+            <div class="column" data-col="2"></div>
+            <div class="column" data-col="3"></div>
+        </main>
+
+        <footer class="bottom-area">
+            <div class="deck-wrapper">
+                <p class="area-label">Mazo</p>
+                <div id="deck" class="deck-stack">
+                    <div id="card-next" class="card-preview"></div>
+                    <div id="card-current" class="card-draggable" draggable="true"></div>
+                </div>
+            </div>
+
+            <div class="discard-wrapper">
+                <p class="area-label">Descarte (<span id="discard-count">0</span>/4)</p>
+                <div id="discard-slot" class="discard-slot"></div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="modal-game-over" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2>¡Fin del Juego!</h2>
+            <p>No tienes movimientos disponibles.</p>
+            <p class="final-score">Puntaje final: <strong id="modal-score">0</strong></p>
+            <button id="btn-modal-restart" class="btn-primary">Volver a jugar</button>
+        </div>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/Main.js"></script>
+    <script src="js/DragDrop.js"></script>
+</body>
+</html>
