@@ -1,0 +1,275 @@
+:root {
+    --bg-gradient-start: #12072B;
+    --bg-gradient-end: #05020C;
+    --board-bg: rgba(30, 15, 60, 0.6);
+    --column-bg: rgba(45, 23, 90, 0.4);
+    --column-border: #5c2fa1;
+    --primary-purple: #9d4edd;
+    --accent-glow: #e0aaff;
+    --text-light: #f3effa;
+    --shadow-neon: 0 0 15px rgba(157, 78, 221, 0.5);
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    color: var(--text-light);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Encabezado y UI */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.left-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.best-score-box {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    border: 1px solid var(--column-border);
+}
+
+.best-score-box strong {
+    display: block;
+    font-size: 1.2rem;
+    color: var(--accent-glow);
+}
+
+.btn-restart {
+    background: var(--primary-purple);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.1s, background 0.2s;
+}
+
+.btn-restart:hover {
+    background: #b5179e;
+    transform: scale(1.05);
+}
+
+/* Barra de progreso / Nivel */
+.level-container {
+    text-align: right;
+    width: 40%;
+}
+
+.progress-bar {
+    background: #240046;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 5px;
+    border: 1px solid var(--column-border);
+}
+
+#progress-fill {
+    height: 100%;
+    width: 30%; /* Dinámico */
+    background: linear-gradient(90deg, var(--primary-purple), #ff007f);
+    box-shadow: 0 0 8px #ff007f;
+    transition: width 0.3s ease;
+}
+
+.current-score-box {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px var(--primary-purple);
+    margin: 10px 0;
+}
+
+/* El Tablero y Columnas */
+.board {
+    background: var(--board-bg);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid var(--column-border);
+    box-shadow: var(--shadow-neon);
+    height: 400px; /* Altura fija para controlar el overflow de las cartas */
+}
+
+.column {
+    background: var(--column-bg);
+    border-radius: 8px;
+    position: relative; /* Mantenemos esto para el posicionamiento absoluto de los hijos */
+    display: block; /* Cambiamos de flex a block */
+    padding: 5px;
+    border: 1px dashed rgba(157, 78, 221, 0.3);
+    overflow: hidden;
+}
+
+/* Estilo para los Elementos Carta inyectados dinámicamente */
+.card {
+    width: 100%;
+    aspect-ratio: 2/3;
+    background-size: cover;
+    background-position: center;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    animation: dropIn 0.2s ease-out;
+}
+
+@keyframes dropIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.column .card {
+    position: absolute; /* Clave para el solapamiento */
+    left: 5px;
+    right: 5px;
+    width: calc(100% - 10px);
+    aspect-ratio: 2/3;
+    background-size: cover;
+    background-position: center;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: top 0.2s ease-in-out; /* Suaviza el movimiento al fusionarse */
+    animation: dropIn 0.2s ease-out;
+}
+
+/* Zona Inferior (Mazos y descartes) */
+.bottom-area {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: rgba(18, 7, 43, 0.8);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--column-border);
+}
+
+.area-label {
+    margin: 0 0 8px 0;
+    font-size: 0.85rem;
+    text-align: center;
+    text-transform: uppercase;
+    color: #c77dff;
+}
+
+.deck-stack, .discard-slot {
+    width: 70px;
+    height: 100px;
+    position: relative;
+    border-radius: 6px;
+}
+
+.deck-stack {
+    background-image: url('cartas/cartaVacia.png');
+    background-size: cover;
+}
+
+.card-preview {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    top: 5px;
+    left: 10%;
+    opacity: 0.5;
+    background-size: cover;
+    transform: scale(0.9);
+}
+
+.card-draggable {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-size: cover;
+    cursor: grab;
+    z-index: 2;
+}
+
+.discard-slot {
+    width: 70px;
+    height: 100px;
+    background-size: contain;      /* Forzar que la imagen completa quepa sin cortarse */
+    background-position: center;   /* Centrar la imagen en su caja */
+    background-repeat: no-repeat;  /* Evitar que se duplique */
+    position: relative;
+    border-radius: 6px;
+}
+
+/* Modales */
+.modal-overlay {
+    position: fixed;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(5, 2, 12, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+.modal-overlay.hidden { display: none; }
+
+.modal-content {
+    background: #1e0f3c;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    border: 2px solid var(--primary-purple);
+    box-shadow: var(--shadow-neon);
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #9d4edd, #ff007f);
+    color: white; border: none; padding: 10px 20px;
+    border-radius: 8px; font-weight: bold; cursor: pointer;
+}
+
+/* Feedback visual al arrastrar */
+.card-draggable.dragging {
+    opacity: 0.5;
+}
+
+/* Resaltado de la columna receptora */
+.column.column-hover {
+    background: rgba(157, 78, 221, 0.6);
+    border: 1px solid var(--accent-glow);
+    box-shadow: inset 0 0 10px rgba(224, 170, 255, 0.5);
+}
+
+/* Resaltado del descarte al arrastrar encima */
+.discard-slot.discard-hover {
+    box-shadow: 0 0 15px #ff007f;
+    transform: scale(1.05);
+    transition: transform 0.1s;
+}
+
+/* Efecto de selección para pantallas táctiles */
+.card-draggable.card-selected {
+    outline: 3px solid var(--accent-glow);
+    box-shadow: 0 0 20px var(--accent-glow);
+    transform: scale(1.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
